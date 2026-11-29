@@ -17,51 +17,14 @@ pub use model::Invoice;
 mod tests {
     use super::*;
     use rust_decimal_macros::dec;
-    use time::macros::date;
+
+    /// The sample invoice, embedded at compile time from the shared fixture.
+    const SAMPLE_TOML: &str = include_str!("../tests/fixtures/sample.toml");
 
     fn sample_invoice() -> Invoice {
-        use model::*;
-        Invoice {
-            number: "1/09/2026".to_string(),
-            issue_date: date!(2026 - 09 - 27),
-            sale_date: date!(2026 - 09 - 27),
-            issue_place: Some("Warszawa".to_string()),
-            currency: "PLN".to_string(),
-            seller: Party {
-                nip: "1234567890".to_string(),
-                name: "John Doe LLC".to_string(),
-                address: Address {
-                    street: "Agrykola 1".to_string(),
-                    postal_code: "00-460".to_string(),
-                    city: "Warszawa".to_string(),
-                    country: "PL".to_string(),
-                },
-            },
-            buyer: Party {
-                nip: "0987654321".to_string(),
-                name: "Jane Doe Inc.".to_string(),
-                address: Address {
-                    street: "Rondo Ignacego Daszyńskiego 1".to_string(),
-                    postal_code: "00-843".to_string(),
-                    city: "Warszawa".to_string(),
-                    country: "PL".to_string(),
-                },
-            },
-            items: vec![LineItem {
-                description: "Konsultacje informatyczne we wrześniu 2026 zgodnie z umową z dnia 31 grudnia 2025"
-                    .to_string(),
-                unit_net: dec!(11111.11),
-                quantity: dec!(1),
-                measure: "kpl.".to_string(),
-                vat_rate: VatRate(23),
-            }],
-            payment: Payment {
-                form: "Przelew".to_string(),
-                account: "20 1610 1902 7790 0335 6801 9355".to_string(),
-                due_date: date!(2026 - 10 - 14),
-            },
-        }
+        toml::from_str(SAMPLE_TOML).expect("sample.toml fixture must parse")
     }
+
 
     #[test]
     fn totals_match_known_invoice() {
@@ -77,8 +40,8 @@ mod tests {
         let inv = sample_invoice();
         let xml = fa3::render(&inv);
         assert!(xml.starts_with("<?xml"));
-        assert!(xml.contains("<NIP>1234567890</NIP>"));
-        assert!(xml.contains("<NIP>0987654321</NIP>"));
+        assert!(xml.contains("<NIP>1234567883</NIP>"));
+        assert!(xml.contains("<NIP>9876543210</NIP>"));
         assert!(xml.contains("<P_2>1/09/2026</P_2>"));
         assert!(xml.contains("<P_15>13666.67</P_15>"));
         // Bank account spaces are stripped.

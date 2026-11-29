@@ -1,0 +1,41 @@
+# Test fixture: the sample invoice used by unit and integration tests.
+# Amounts reproduce the VAT math of a real September 2026 invoice;
+# parties and account are fake. NIPs pass the pattern and mod-11 checksum.
+
+number = "1/09/2026"
+issue_date = "2026-09-27"
+sale_date = "2026-09-27"
+issue_place = "Warszawa"
+currency = "PLN"
+
+[seller]
+nip = "1234567883"
+name = "John Doe LLC"
+
+[seller.address]
+street = "Agrykola 1"
+postal_code = "00-460"
+city = "Warszawa"
+country = "PL"
+
+[buyer]
+nip = "9876543210"
+name = "Jane Doe Inc."
+
+[buyer.address]
+street = "Rondo Ignacego Daszyńskiego 1"
+postal_code = "00-843"
+city = "Warszawa"
+country = "PL"
+
+[[items]]
+description = "Konsultacje informatyczne we wrześniu 2026 zgodnie z umową z dnia 31 grudnia 2025"
+unit_net = "11111.11"
+quantity = "1"
+measure = "kpl."
+vat_rate = 23
+
+[payment]
+form = "Przelew"
+account = "20 1610 1902 7790 0335 6801 9355"
+due_date = "2026-10-14"

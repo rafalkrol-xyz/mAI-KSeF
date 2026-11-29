@@ -18,7 +18,7 @@ currency = "PLN"
 
 # --- Seller (fixed) ---
 [seller]
-nip = "1234567890"
+nip = "1234567883"
 name = "John Doe LLC"
 
 [seller.address]
@@ -29,7 +29,7 @@ country = "PL"
 
 # --- Buyer (fixed) ---
 [buyer]
-nip = "0987654321"
+nip = "9876543210"
 name = "Jane Doe Inc."
 
 [buyer.address]
