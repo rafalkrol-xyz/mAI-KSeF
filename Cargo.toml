@@ -1,0 +1,18 @@
+[workspace]
+resolver = "2"
+members = ["ksef-core", "ksef-cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/rafalkrol-xyz/mAI-KSeF"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+anyhow = "1"
+thiserror = "2"
+time = { version = "0.3", features = ["macros", "formatting", "parsing", "serde"] }
+rust_decimal = { version = "1", features = ["serde"] }
+rust_decimal_macros = "1"
