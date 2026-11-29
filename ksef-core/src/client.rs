@@ -28,7 +28,7 @@ impl Environment {
     /// Base URL for the environment's API.
     pub fn base_url(self) -> &'static str {
         match self {
-            Environment::Test => "https://ksef-test.mf.gov.pl/api/v2",
+            Environment::Test => "https://api-test.ksef.mf.gov.pl/v2", // https://api-test.ksef.mf.gov.pl/docs/v2/index.html
             Environment::Production => "https://api.ksef.mf.gov.pl/v2",
         }
     }
