@@ -1,0 +1,53 @@
+# Example invoice template — SAFE TO COMMIT.
+#
+# Copy this to `invoice.toml` (which is gitignored) and edit the real values
+# each month. The real rates stay out of git; this file uses a placeholder rate.
+#
+#   cp template.example.toml invoice.toml
+#   # edit invoice.toml
+#   ksef build          # render + validate locally (no send), TEST by default
+#   ksef issue          # submit to KSeF TEST
+#   ksef --env prod issue   # submit for real (explicit opt-in)
+
+# --- Invoice identity (changes every month) ---
+number = "1/01/2026"            # pattern: N/MM/YYYY
+issue_date = "2026-01-31"       # data wystawienia
+sale_date = "2026-01-31"        # data wykonania usługi
+issue_place = "Warszawa"        # optional; omit if not needed
+currency = "PLN"
+
+# --- Seller (fixed) ---
+[seller]
+nip = "1234567890"
+name = "John Doe LLC"
+
+[seller.address]
+street = "Agrykola 1"
+postal_code = "00-460"
+city = "Warszawa"
+country = "PL"
+
+# --- Buyer (fixed) ---
+[buyer]
+nip = "0987654321"
+name = "Jane Doe Inc."
+
+[buyer.address]
+street = "Rondo Ignacego Daszyńskiego 1"
+postal_code = "00-843"
+city = "Warszawa"
+country = "PL"
+
+# --- Line items (description + net amount change monthly) ---
+[[items]]
+description = "Konsultacje informatyczne w styczniu 2026 zgodnie z umową z dnia 31 grudnia 2025"
+unit_net = "10000.00"           # PLACEHOLDER rate — put your real rate in invoice.toml
+quantity = "1"
+measure = "kpl."
+vat_rate = 23
+
+# --- Payment (fixed account; due date changes monthly) ---
+[payment]
+form = "Przelew"
+account = "20 1610 1902 7790 0335 6801 9355"
+due_date = "2026-02-14"

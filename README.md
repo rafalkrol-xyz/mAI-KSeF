@@ -23,3 +23,54 @@ invoice.toml            your real monthly file — GITIGNORED
 
 The core/CLI split is deliberate: a future MCP server or web platform becomes a
 new front-end over `ksef-core`, not a rewrite.
+
+## Setup
+
+1. Copy the template and edit your real values:
+   ```sh
+   cp template.example.toml invoice.toml
+   # edit invoice.toml — set the real rate, dates, invoice number
+   ```
+   `invoice.toml` is gitignored, so your rates never land in git.
+
+2. Provide your KSeF token via environment variable (never committed):
+   ```sh
+   export KSEF_TOKEN="your-token-here"
+   ```
+
+## Usage
+
+```sh
+ksef build                 # render invoice.toml -> FA(3) XML, print + show totals
+ksef build -o out/fa.xml   # write XML to a file instead
+ksef auth                  # verify the token authenticates (TEST by default)
+ksef issue                 # submit to KSeF TEST
+ksef --env prod issue      # submit for real — explicit opt-in
+```
+
+### Safety: TEST by default
+
+Every command defaults to the KSeF **TEST** environment. Issuing a real invoice
+is hard to reverse, so production is only reached with an explicit `--env prod`.
+Validate an invoice end to end on TEST (submit + UPO) before ever using `prod`.
+
+## Status
+
+- [x] Invoice model + TOML config
+- [x] FA(3) XML generation for the recurring service-invoice shape
+- [x] CLI (`build`, `auth`, `issue`) with TEST-default safety gate
+- [x] Unit tests reproducing a known invoice's VAT math
+- [ ] **KSeF session/submit/UPO over HTTP** — not yet implemented; next milestone
+- [ ] FA(3) XSD validation against the official schema on TEST
+
+> ⚠️ The FA(3) element names follow the published schema for the fields these
+> invoices use, but have **not yet been validated against the official XSD on
+> the TEST environment**. Do not rely on the output for a real invoice until the
+> TEST round-trip passes.
+
+## Development
+
+```sh
+cargo build
+cargo test
+```
