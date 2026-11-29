@@ -14,3 +14,6 @@ invoice.toml
 # + UPO (Urzędowe Poświadczenie Odbioru) documents, i.e. Official Confirmation of Receipt,
 # + QR codes
 /out
+
+# mac-OS specific
+.DS_Store
