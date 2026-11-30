@@ -25,7 +25,6 @@ mod tests {
         toml::from_str(SAMPLE_TOML).expect("sample.toml fixture must parse")
     }
 
-
     #[test]
     fn totals_match_known_invoice() {
         let inv = sample_invoice();
@@ -46,6 +45,13 @@ mod tests {
         assert!(xml.contains("<P_15>13666.67</P_15>"));
         // Bank account spaces are stripped.
         assert!(xml.contains("<NrRB>20161019027790033568019355</NrRB>"));
+    }
+
+    #[test]
+    fn invoice_with_nip_typo_fails_to_load() {
+        let typo = SAMPLE_TOML.replace("1234567883", "1234567833");
+        let err = toml::from_str::<Invoice>(&typo).unwrap_err().to_string();
+        assert!(err.contains("invalid checksum"), "unexpected error: {err}");
     }
 
     #[test]
