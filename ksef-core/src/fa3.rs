@@ -57,7 +57,7 @@ fn render_header(out: &mut String, invoice: &Invoice) {
 fn render_party(out: &mut String, tag: &str, party: &Party) {
     out.push_str(&format!("  <{tag}>\n"));
     out.push_str("    <DaneIdentyfikacyjne>\n");
-    out.push_str(&format!("      <NIP>{}</NIP>\n", escape(&party.nip)));
+    out.push_str(&format!("      <NIP>{}</NIP>\n", &party.nip));
     out.push_str(&format!("      <Nazwa>{}</Nazwa>\n", escape(&party.name)));
     out.push_str("    </DaneIdentyfikacyjne>\n");
     render_address(out, &party.address);
