@@ -9,7 +9,10 @@ invoice.toml
 .env
 *.token
 
-# Local KSeF artifacts:
+# Local KSeF input artifacts:
+/in
+
+# Local KSeF output artifacts:
 # + submitted XML,
 # + UPO (Urzędowe Poświadczenie Odbioru) documents, i.e. Official Confirmation of Receipt,
 # + QR codes
@@ -17,3 +20,6 @@ invoice.toml
 
 # mac-OS specific
 .DS_Store
+
+# Kiro-related
+.kiro/specs
