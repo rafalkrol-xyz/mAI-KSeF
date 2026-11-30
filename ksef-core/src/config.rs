@@ -15,7 +15,7 @@ pub enum ConfigError {
         #[source]
         source: std::io::Error,
     },
-    #[error("could not parse invoice config: {0}")]
+    #[error("could not parse invoice config")]
     Parse(#[from] toml::de::Error),
 }
 
